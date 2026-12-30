@@ -172,7 +172,7 @@ def fetch_micro1():
                 page.on("response", record_response)
                 page.on("requestfailed", record_failure)
                 try:
-                    response = page.goto(OFFICIAL_URL, wait_until="domcontentloaded", timeout=45000)
+                    response = page.goto(OFFICIAL_URL, wait_until="domcontentloaded", timeout=60000)
                     if response and response.status >= 400:
                         raise SourceError(f"Micro1 official page returned HTTP {response.status}")
                     jobs = read_visible_board(page)
