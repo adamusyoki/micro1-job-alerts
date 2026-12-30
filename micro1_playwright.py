@@ -131,7 +131,7 @@ def read_visible_board(page, timeout_ms=90000, max_pages=35):
             page.wait_for_function("""oldCount => {
               const board = document.querySelector('.jobs_list');
               return !!board && board.querySelectorAll('a.jobs_item').length > oldCount;
-            }""", arg=before, timeout=12000)
+            }""", arg=before, timeout=60000)
         except Exception:
             raise SourceError(
                 f"Micro1 loaded {before}/{expected} cards; pagination stalled or was denied. "
