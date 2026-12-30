@@ -85,7 +85,7 @@ def _visible_count(page):
     return page.locator(".jobs_list a.jobs_item").count()
 
 
-def read_visible_board(page, timeout_ms=30000, max_pages=35):
+def read_visible_board(page, timeout_ms=90000, max_pages=35):
     """Wait for JS and progressively scroll the official infinite-scroll job list."""
     try:
         page.wait_for_function("""() => {
