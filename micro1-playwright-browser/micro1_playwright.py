@@ -85,7 +85,7 @@ def _visible_count(page):
     return page.locator(".jobs_list a.jobs_item").count()
 
 
-def read_visible_board(page, timeout_ms=30000, max_pages=35):
+def read_visible_board(page, timeout_ms=90000, max_pages=35):
     """Wait for JS and progressively scroll the official infinite-scroll job list."""
     try:
         page.wait_for_function("""() => {
@@ -131,7 +131,7 @@ def read_visible_board(page, timeout_ms=30000, max_pages=35):
             page.wait_for_function("""oldCount => {
               const board = document.querySelector('.jobs_list');
               return !!board && board.querySelectorAll('a.jobs_item').length > oldCount;
-            }""", arg=before, timeout=12000)
+            }""", arg=before, timeout=30000)
         except Exception:
             raise SourceError(
                 f"Micro1 loaded {before}/{expected} cards; pagination stalled or was denied. "
@@ -172,7 +172,7 @@ def fetch_micro1():
                 page.on("response", record_response)
                 page.on("requestfailed", record_failure)
                 try:
-                    response = page.goto(OFFICIAL_URL, wait_until="domcontentloaded", timeout=45000)
+                    response = page.goto(OFFICIAL_URL, wait_until="domcontentloaded", timeout=60000)
                     if response and response.status >= 400:
                         raise SourceError(f"Micro1 official page returned HTTP {response.status}")
                     jobs = read_visible_board(page)
