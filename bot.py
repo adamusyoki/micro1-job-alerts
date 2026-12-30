@@ -23,7 +23,7 @@ from sources import SourceError, enrich_micro1_new_jobs, fetch_mercor, fetch_mic
 
 LOG = logging.getLogger("jobbot")
 STATE_PATH = Path(os.environ.get("STATE_PATH", "data/seen_jobs.json"))
-SOURCE_NAMES = ("micro1")
+SOURCE_NAMES = ("micro1",)
 
 
 class NotificationError(Exception):
