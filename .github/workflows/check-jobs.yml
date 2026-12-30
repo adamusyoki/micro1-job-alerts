@@ -42,9 +42,7 @@ jobs:
       - name: Install Python packages
         run: pip install -r requirements.txt
 
-      - name: Install headless Chromium (for micro1)
-        if: github.event.inputs.mode != 'test'
-        run: python -m playwright install --with-deps chromium
+     
 
       - name: Monitor jobs or test Telegram
         id: monitor
