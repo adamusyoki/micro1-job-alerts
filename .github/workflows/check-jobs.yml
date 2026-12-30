@@ -1,4 +1,4 @@
-name: Micro1 & Mercor Telegram job alerts
+name: Micro1 Telegram job alerts
 
 on:
   schedule:
